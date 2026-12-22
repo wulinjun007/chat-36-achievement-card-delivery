@@ -760,4 +760,65 @@ npm i html-to-image
 </tr>
 </tbody>
 </table></div></section><section id="verify" class="sheet doc"><header class="sh"><span class="num" aria-hidden="true">10</span><div><p class="mon">STAGE 10</p><h2>验证</h2></div></header>
-<p>（部署后填写）</p></section></main><footer>对话 36 · 整理于 2026-12-17（上海时间）· 对话内容未经独立核验，已核对的逐条注明 · 代码 MIT</footer><script src="lib/card-core.js"></script><script src="app.js"></script></body></html>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>结果</th>
+<th>时间（上海时间）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>curl HEAD https://wulinjun007.github.io/chat-36-achievement-card-delivery/</td>
+<td>HTTP/2 200</td>
+<td>2026-12-22 17:5x</td>
+</tr>
+<tr>
+<td>线上 index.html 与本地 md5 一致</td>
+<td>一致</td>
+<td>2026-12-22 17:5x</td>
+</tr>
+<tr>
+<td>核心逻辑单元测试 node tests/core.test.js</td>
+<td>19/19 通过</td>
+<td>2026-12-22</td>
+</tr>
+<tr>
+<td>线上页面交互测试（Playwright 无头，tests/ui.interact.mjs）</td>
+<td>19/19 通过，无脚本报错</td>
+<td>2026-12-22</td>
+</tr>
+<tr>
+<td>横向溢出（1366px 桌面 / 390px 手机）</td>
+<td>0 / 0 像素</td>
+<td>2026-12-22</td>
+</tr>
+<tr>
+<td>deai_check.py 去 AI 味扫描</td>
+<td>正文 0 个问题</td>
+<td>2026-12-22</td>
+</tr>
+<tr>
+<td>无障碍（本地）</td>
+<td>axe 4.14.1 违规 0、Lighthouse 无障碍 1、IBM equal-access 违规 0（修复前 1）</td>
+<td>2026-12-22</td>
+</tr>
+<tr>
+<td>部署方式</td>
+<td>public 仓库，Pages 来自 gh-pages 分支（pages build and deployment 成功，head_branch gh-pages），仓库无 workflow 文件，含 .nojekyll；首次上线提交 4540960</td>
+<td>2026-12-22</td>
+</tr>
+<tr>
+<td>Top3 试跑</td>
+<td>node-canvas、fabric.js 实测通过；html-to-image 实测受限（依赖浏览器 DOM，未单独开浏览器试）</td>
+<td>2026-12-17</td>
+</tr>
+<tr>
+<td>仓库核验</td>
+<td>10 个仓库最新提交与许可证逐个读取（见 03）</td>
+<td>2026-12-17</td>
+</tr>
+</tbody>
+</table></div>
+<p>没有验证的：真实用户、真实销量；对话里未导出的附件和来源（见缺失说明）。本节在首次上线后补写，补写后 index.html 和 report.md 又推送一次。</p></section></main><footer>对话 36 · 整理于 2026-12-17（上海时间）· 对话内容未经独立核验，已核对的逐条注明 · 代码 MIT</footer><script src="lib/card-core.js"></script><script src="app.js"></script></body></html>
