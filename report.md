@@ -211,4 +211,17 @@ npm i html-to-image
 
 ## 10 验证 {#verify}
 
-（部署后填写）
+| 检查项 | 结果 | 时间（上海时间） |
+|---|---|---|
+| curl HEAD https://wulinjun007.github.io/chat-36-achievement-card-delivery/ | HTTP/2 200 | 2026-12-22 17:5x |
+| 线上 index.html 与本地 md5 一致 | 一致 | 2026-12-22 17:5x |
+| 核心逻辑单元测试 node tests/core.test.js | 19/19 通过 | 2026-12-22 |
+| 线上页面交互测试（Playwright 无头，tests/ui.interact.mjs） | 19/19 通过，无脚本报错 | 2026-12-22 |
+| 横向溢出（1366px 桌面 / 390px 手机） | 0 / 0 像素 | 2026-12-22 |
+| deai_check.py 去 AI 味扫描 | 正文 0 个问题 | 2026-12-22 |
+| 无障碍（本地） | axe 4.14.1 违规 0、Lighthouse 无障碍 1、IBM equal-access 违规 0（修复前 1） | 2026-12-22 |
+| 部署方式 | public 仓库，Pages 来自 gh-pages 分支（pages build and deployment 成功，head_branch gh-pages），仓库无 workflow 文件，含 .nojekyll；首次上线提交 4540960 | 2026-12-22 |
+| Top3 试跑 | node-canvas、fabric.js 实测通过；html-to-image 实测受限（依赖浏览器 DOM，未单独开浏览器试） | 2026-12-17 |
+| 仓库核验 | 10 个仓库最新提交与许可证逐个读取（见 03） | 2026-12-17 |
+
+没有验证的：真实用户、真实销量；对话里未导出的附件和来源（见缺失说明）。本节在首次上线后补写，补写后 index.html 和 report.md 又推送一次。
