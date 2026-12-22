@@ -1,0 +1,32 @@
+import fs from "fs";
+const axe = fs.readFileSync("/workspace/chat-sites/_deps/node_modules/axe-core/axe.min.js", "utf8");
+export default async function (page) {
+  const log = []; let pass = 0, fail = 0; const ok = (n, c) => { if (c) { pass++; log.push("ok - " + n); } else { fail++; log.push("FAIL - " + n); } };
+  ok("默认载入聚会场景", (await page.inputValue("#scene")) === "party" && (await page.inputValue("#text")).includes("断片"));
+  ok("画布 900×1200", (await page.$eval("#cv", c => c.width + "x" + c.height)) === "900x1200");
+  const px = async () => page.$eval("#cv", c => { const d = c.getContext("2d").getImageData(450, 600, 1, 1).data; return d.join(","); });
+  const p0 = await page.$eval("#cv", c => c.toDataURL().length);
+  await page.selectOption("#scene", "couple"); ok("切到情侣纪念：文案与风格随之变化", (await page.inputValue("#text")).includes("100部电影") && (await page.isChecked('input[value="poster"]')));
+  ok("预览重画", (await page.$eval("#cv", c => c.toDataURL().length)) !== p0);
+  await page.fill("#nick", "一二三四五六七八九十一二三"); ok("超长昵称标红并禁用导出", (await page.textContent("#e-nick")).includes("最多") && (await page.isDisabled("#dl")));
+  await page.fill("#nick", "小雨"); ok("改回后可导出", !(await page.isDisabled("#dl")));
+  ok("改昵称后场景变为自定义", (await page.inputValue("#scene")) === "custom");
+  await page.fill("#date", "2026-02-28"); ok("日期正常", (await page.textContent("#e-date")) === "");
+  await page.fill("#text", "字".repeat(40)); ok("40 字计数", (await page.textContent("#cnt")).startsWith("40 /"));
+  ok("40 字不截断", !(await page.textContent("#pvinfo")).includes("截断"));
+  await page.selectOption("#size", "story"); ok("切到竖屏 1080×1920", (await page.$eval("#cv", c => c.width + "x" + c.height)) === "1080x1920");
+  await page.check('input[value="neon"]');
+  const [dl] = await Promise.all([page.waitForEvent("download"), page.click("#dl")]);
+  const name = dl.suggestedFilename(); const buf = fs.readFileSync(await dl.path());
+  ok("导出 PNG 文件名带昵称、风格和尺寸", name === "成就卡-小雨-2026-02-28-霓虹赛博-1080x1920.png");
+  ok("导出文件是 1080×1920 的 PNG", buf.subarray(1, 4).toString() === "PNG" && buf.readUInt32BE(16) === 1080 && buf.readUInt32BE(20) === 1920);
+  ok("五张场景缩略图", (await page.$$eval(".th", l => l.length)) === 5);
+  await page.click('.th[data-id="office"]'); ok("点缩略图切到办公室", (await page.inputValue("#text")).includes("火锅") && (await page.textContent("#status")).includes("办公室"));
+  await page.fill("#m-manual", "30"); ok("时间估算随参数变化", (await page.textContent("#m-out")).includes("28"));
+  await page.reload(); ok("刷新后草稿仍在", (await page.inputValue("#text")).includes("火锅"));
+  const h = await page.$eval("#dl", b => b.getBoundingClientRect().height); ok("按钮高度≥44px", h >= 44);
+  await page.addScriptTag({ content: axe });
+  const ax = await page.evaluate(async () => { const r = await axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa"] } }); return r.violations.map(v => v.id + ":" + v.nodes.length + ":" + v.nodes.slice(0, 2).map(n => n.target.join(" ")).join("|")); });
+  ok("axe WCAG A/AA 无违规 " + JSON.stringify(ax), ax.length === 0);
+  return { pass, fail, log: log.filter(l => l.startsWith("FAIL")) };
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" width="360" height="260" font-family="PingFang SC, Noto Sans SC, Microsoft YaHei, sans-serif" role="img" aria-label="niklasvh/html2canvas 评分卡">
+<rect width="360" height="260" fill="#c4c0b8"/><rect x="0" y="4" width="360" height="6" fill="#306230"/><rect x="0" y="12" width="120" height="3" fill="#a8326d"/>
+<text x="20" y="34" font-size="13" fill="#4a4a44">#07 · 源码或文档可见</text>
+<text x="20" y="62" font-size="18" font-weight="700" fill="#0f380f">niklasvh/html2canvas</text>
+<text x="20" y="92" font-size="13" fill="#0f380f">老牌 DOM 截图库，最近一次提交在 202</text><text x="20" y="110" font-size="13" fill="#0f380f">2 年</text>
+<text x="20" y="162" font-size="12" fill="#4a4a44">适配</text><rect x="90" y="150" width="200" height="14" fill="#a9a59c"/><rect x="90" y="150" width="150" height="14" fill="#a8326d"/><text x="300" y="162" font-size="12" fill="#0f380f">30/40</text><text x="20" y="184" font-size="12" fill="#4a4a44">协同</text><rect x="90" y="172" width="200" height="14" fill="#a9a59c"/><rect x="90" y="172" width="146" height="14" fill="#a8326d"/><text x="300" y="184" font-size="12" fill="#0f380f">22/30</text><text x="20" y="206" font-size="12" fill="#4a4a44">追踪恢复</text><rect x="90" y="194" width="200" height="14" fill="#a9a59c"/><rect x="90" y="194" width="100" height="14" fill="#a8326d"/><text x="300" y="206" font-size="12" fill="#0f380f">10/20</text><text x="20" y="228" font-size="12" fill="#4a4a44">维护许可</text><rect x="90" y="216" width="200" height="14" fill="#a9a59c"/><rect x="90" y="216" width="80" height="14" fill="#a8326d"/><text x="300" y="228" font-size="12" fill="#0f380f">4/10</text>
+<text x="340" y="62" font-size="30" font-weight="700" text-anchor="end" fill="#a8326d">66</text>
+<text x="20" y="250" font-size="11" fill="#4a4a44">MIT · 最新提交 6020386 · 2022-01-23 00:27 上海时间</text>
+</svg>

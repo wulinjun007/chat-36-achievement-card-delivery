@@ -1,0 +1,24 @@
+// node tests/core.test.js
+const assert = require("assert"); const C = require("../lib/card-core.js");
+let pass = 0, fail = 0; const t = (n, f) => { try { f(); pass++; console.log("ok -", n); } catch (e) { fail++; console.log("FAIL -", n, e.message); } };
+const m = (s, z) => Array.from(s).reduce((a, ch) => a + (/[\x00-\x7f]/.test(ch) ? 0.55 : 1) * z, 0);
+t("5 个场景、5 种风格、3 种尺寸", () => { assert.strictEqual(C.PRESETS.length, 5); assert.strictEqual(Object.keys(C.STYLES).length, 5); assert.strictEqual(Object.keys(C.SIZES).length, 3); });
+t("每个预设的默认风格都存在", () => C.PRESETS.forEach(p => assert.ok(C.STYLES[p.style], p.id)));
+t("预设文案取自对话且不超字数", () => C.PRESETS.forEach(p => assert.ok(C.len(p.text) <= C.LIMIT.text)));
+t("校验：正常数据无错误", () => assert.deepStrictEqual(C.validate(C.applyPreset({ date: "2026-12-17" }, "party")), {}));
+t("校验：空昵称、超长昵称", () => { assert.ok(C.validate({ nick: "", text: "好的", date: "2026-01-01", style: "retro" }).nick); assert.ok(C.validate({ nick: "一二三四五六七八九十一二三", text: "好的", date: "2026-01-01", style: "retro" }).nick); });
+t("校验：成就过短或超过 40 字", () => { assert.ok(C.validate({ nick: "a", text: "好", date: "2026-01-01", style: "retro" }).text); assert.ok(C.validate({ nick: "a", text: "字".repeat(41), date: "2026-01-01", style: "retro" }).text); });
+t("校验：2 月 30 日不存在，闰年 2 月 29 日存在", () => { assert.strictEqual(C.validate({ nick: "a", text: "好的", date: "2026-02-30", style: "retro" }).date, "这一天不存在"); assert.ok(!C.validate({ nick: "a", text: "好的", date: "2028-02-29", style: "retro" }).date); });
+t("校验：未知风格", () => assert.ok(C.validate({ nick: "a", text: "好的", date: "2026-01-01", style: "x" }).style));
+t("折行：英文和数字不拆开", () => { const l = C.wrap("一起看完100部电影后 Netflix 仍然嫌弃", 6, s => m(s, 1)); assert.ok(l.some(x => x.includes("100")) && l.some(x => x.includes("Netflix"))); });
+t("折行：每行宽度不超过上限（单字超宽除外）", () => { const l = C.wrap("周会上把话题从加班成功转移到火锅", 5, s => m(s, 1)); l.forEach(x => assert.ok(m(x, 1) <= 5)); assert.strictEqual(l.join(""), "周会上把话题从加班成功转移到火锅"); });
+t("自适应字号：长文本用更小字号", () => { const a = C.layout(C.applyPreset({ date: "2026-12-17" }, "travel"), "card", m), b = C.layout(Object.assign(C.applyPreset({ date: "2026-12-17" }, "travel"), { text: "字".repeat(40) }), "card", m); assert.ok(b.textSize < a.textSize); });
+t("40 字在卡片尺寸下不截断", () => { const L = C.layout({ nick: "a", text: "字".repeat(40), date: "2026-12-17", style: "retro" }, "card", m); assert.ok(!L.cut); assert.ok(L.lines <= 4); });
+t("三种尺寸输出宽高正确", () => { const d = C.applyPreset({ date: "2026-12-17" }, "office"); [["card", 900, 1200], ["story", 1080, 1920], ["square", 1080, 1080]].forEach(([k, w, h]) => { const L = C.layout(d, k, m); assert.strictEqual(L.w, w); assert.strictEqual(L.h, h); }); });
+t("所有文字都在画布内", () => { for (const p of C.PRESETS) for (const k of Object.keys(C.SIZES)) { const L = C.layout(C.applyPreset({ date: "2026-12-17" }, p.id), k, m); L.ops.filter(o => o.t === "text").forEach(o => { assert.ok(o.y > 0 && o.y < L.h, p.id + k); assert.ok(m(o.s, o.size) < L.w, p.id + k + o.s); }); } });
+t("25 种场景×风格组合都能排版", () => { let n = 0; for (const p of C.PRESETS) for (const s of Object.keys(C.STYLES)) { const L = C.layout(Object.assign(C.applyPreset({ date: "2026-12-17" }, p.id), { style: s }), "card", m); assert.ok(L.ops.length >= 6); n++; } assert.strictEqual(n, 25); });
+t("切换场景保留日期", () => assert.strictEqual(C.applyPreset({ date: "2026-05-01" }, "birthday").date, "2026-05-01"));
+t("文件名去掉非法字符并带尺寸", () => assert.strictEqual(C.filename({ nick: "a/b c", date: "2026-12-17", style: "neon" }, "square"), "成就卡-abc-2026-12-17-霓虹赛博-1080x1080.png"));
+t("时间估算：20 分钟人工 vs 自助 1 分钟 + 20%×5 分钟", () => assert.deepStrictEqual(C.timeModel({ manualMin: 20, selfMin: 1, fixRate: 20, fixMin: 5, orders: 200 }), { perOrder: 2, saved: 18, savedPct: 90, monthHours: 60 }));
+t("复算：900×1200 按 300dpi 是 7.62×10.16 cm", () => { assert.strictEqual(+(900 / 300 * 2.54).toFixed(2), 7.62); assert.strictEqual(+(1200 / 300 * 2.54).toFixed(2), 10.16); });
+console.log("\n" + pass + " passed, " + fail + " failed"); process.exit(fail ? 1 : 0);

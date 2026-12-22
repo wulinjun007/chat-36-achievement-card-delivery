@@ -1,0 +1,19 @@
+{
+ "versions": {
+  "canvas": "3.2.5 / MIT",
+  "fabric": "7.4.0 / MIT"
+ },
+ "nodeCanvas": {
+  "bytes": 12392,
+  "pngSig": "PNG",
+  "width": 900,
+  "height": 1200,
+  "textWidth": 456
+ },
+ "fabric": {
+  "objects": 2,
+  "widthBefore": 288,
+  "widthAfter": 716,
+  "pngBytes": 14123
+ }
+}
